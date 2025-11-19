@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Search Contact</h2>
+
+<form method="POST">
+    <input type="text" name="query" placeholder="Enter name or phone" required>
+    <button type="submit">Search</button>
+</form>
+
+{% if result %}
+<h3>Results:</h3>
+<table>
+    <tr><th>Name</th><th>Phone</th><th>Email</th></tr>
+    {% for r in result %}
+    <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.phone }}</td>
+        <td>{{ r.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% endblock %}
